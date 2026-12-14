@@ -1,58 +1,69 @@
-# Portfolio Showcase
+# 撕纸与贴纸 · 交互作品集
 
-[English](#english) · [简体中文](#简体中文)
+**简体中文** · [英文版](README.en.md)
 
-A bilingual portfolio built with Next.js, TypeScript, Three.js and GSAP. The portrait follows your pointer, paper peels back as you scroll, and each sticker on the project board opens an image preview.
+移动鼠标，首页肖像的视线会跟着指针走。向下滚动，纸张沿着边缘揭开，露出下一段内容。到了作品板，点开任意一张贴纸就能看大图。
 
-一个支持中英文切换的交互作品集，用 Next.js、TypeScript、Three.js 和 GSAP 构建。首屏肖像的视线跟随指针移动，纸张随滚动逐渐揭开，点击作品板上的贴纸即可预览大图。
+这个作品集使用 Next.js、TypeScript、Three.js 和 GSAP 构建，支持中英文切换、键盘操作和减少动态效果模式。
 
-![Portfolio homepage with a torn-paper portrait and a collage of 3D objects / 作品集首页的撕纸肖像与立体拼贴](docs/preview.png)
+![中文版首页，撕纸肖像上方拼贴着话筒、相机和游戏机](docs/preview-zh.png)
 
-## English
+## 本地运行
 
-### Run locally
-
-Use Node.js 24 and npm. Clone or download the repository, then run these commands from the project root. The demo includes the texture packs you need to get started.
+准备好 Node.js 24 和 npm。下载或克隆仓库后，在项目根目录运行以下命令。预览所需的纹理包已随仓库提供。
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000/). The language button in the upper-right corner switches between English and Chinese. Your browser remembers your choice. You can also jump to the [project board](http://localhost:3000/#projects) or try [reduced motion](http://localhost:3000/?motion=reduce).
+打开[本地首页](http://localhost:3000/)，点击右上角的语言按钮切换到中文。浏览器会记住你的选择。
 
-Hover over a sticker or focus it with Tab to preview the image. Click to pin the preview and press Esc to close it. The contact panel and project descriptions use sample data.
+- [作品板](http://localhost:3000/#projects)支持鼠标和键盘操作。将指针移到贴纸上，或按 `Tab` 键选中贴纸，即可预览图片。点击贴纸可固定预览，按 `Esc` 键关闭。
+- [减少动态效果模式](http://localhost:3000/?motion=reduce)会跳过入场动画，方便直接浏览各个区块。
 
-### Project structure
+## 换成自己的内容
 
-| Directory | What it contains |
+| 修改内容 | 配置位置 |
 | --- | --- |
-| [app/](app/) | Page entry points, metadata, redirects for older URLs and static route generation |
-| [content/](content/) | Public site settings, sample copy, navigation and project images |
-| [components/site/](components/site/) | Language switcher, contact dialog and shared navigation |
-| [components/homepage/](components/homepage/) | Homepage layout, project board, paper transitions and footer |
-| [components/hero/](components/hero/) | Hero scene, shaders, texture loading and Canvas 2D fallback |
-| [components/subpages/](components/subpages/) | Project detail and privacy page components |
-| [motion/](motion/) | Animation calculations, frame sampling and unit tests |
-| [assets/paper/](assets/paper/) | Source textures for the paper transitions |
-| [public/](public/) | Static files served directly to the browser |
-| [scripts/](scripts/) | Asset packing and public demo checks |
+| 展示名、网站简介、首屏贴纸 | [站点设置](content/site.ts) |
+| 个人简介、经历区块 | [双语简介](content/profile.ts) · [经历列表](content/experience.ts) |
+| 菜单、页脚导航、联系方式 | [导航设置](content/navigation.ts) · [联系面板](content/contact.ts) |
+| 作品编号、预览图片、占位文案 | [作品列表](content/projects.ts) |
+| 贴纸位置、尺寸和旋转角度 | [作品板布局](content/project-board-layout.ts) |
 
-### Customize the portfolio
+联系面板使用示例数据。点击复制按钮时，浏览器会把选中的文字写入剪贴板。
 
-Edit the display name, site description and featured sticker in [site.ts](content/site.ts). Replace the sample text in [profile.ts](content/profile.ts), [experience.ts](content/experience.ts) and [contact.ts](content/contact.ts). The contact panel displays placeholders. Its copy buttons write the selected text to the clipboard.
+### 添加一张作品贴纸
 
-To add a project, define a unique key and preview image in `PROJECTS` in [projects.ts](content/projects.ts). Use the same key to add a sticker to `BOARD_LAYOUT` in [project-board-layout.ts](content/project-board-layout.ts). The preview dialog and existing project pages share `projectPreview`, so you can edit the copy for both languages in one place.
+1. 在[作品列表](content/projects.ts)的 `PROJECTS` 中新增一项，填入唯一标识、展示编号和预览图路径。如果有单独的中文版图片，把路径填入 `imageZh`。
+2. 在[作品板布局](content/project-board-layout.ts)的 `BOARD_LAYOUT` 中新增一张贴纸。将 `slug` 设为上一步的标识，分别设置电脑和手机上的位置与宽度。
+3. 在[作品列表](content/projects.ts)的 `projectPreview` 中修改中英文标题和说明。预览弹窗和原有的作品详情页会同步更新。
 
-#### Assets and animation
+### 更换肖像与贴图
 
-The [transition component](components/homepage/PaperSectionTransition.tsx) calculates how far the paper has peeled based on the scroll position. The [renderer](components/homepage/SectionPaperRenderer.tsx) draws each frame using precomputed bend, lighting and paper texture data.
+- 修改[首屏资源配置](motion/hero-assets.ts)后，运行 `npm run pack:hero` 重新打包。更换肖像时，请一并检查[眼神贴图](public/images/gaze/)、表情图、菜单和页脚贴纸，以及浏览器图标 `app/icon.png` 和 `app/favicon.ico`。
+- 修改[撕纸源纹理](assets/paper/)后，运行 `npm run pack:paper`。两处转场会按需加载同一个[纹理包](public/textures/section-paper-v1.bin)。
+- 如需重新生成二维码占位图，安装 Python 和 Pillow 后运行 `python scripts/generate-demo-art.py`。
 
-- After changing the [hero textures](motion/hero-assets.ts), run `npm run pack:hero`. When replacing the portrait, also update the [gaze patches](public/images/gaze/), facial expressions, menu and footer stickers, `app/icon.png` and `app/favicon.ico`.
-- After changing the [source paper textures](assets/paper/), run `npm run pack:paper`. Both transitions share one [binary texture pack](public/textures/section-paper-v1.bin) that loads on demand.
-- To regenerate the QR placeholder, install Python and Pillow, then run `python scripts/generate-demo-art.py`.
+## 项目结构
 
-### Checks and production build
+| 模块 | 主要职责 |
+| --- | --- |
+| [页面与路由](app/) | 页面入口、网页元数据、旧地址跳转和静态页面生成 |
+| [站点内容](content/) | 站点设置、双语文案、导航和作品数据 |
+| [共享组件](components/site/) | 语言切换、联系弹窗和导航 |
+| [首页组件](components/homepage/) | 首页布局、作品板、撕纸转场和页脚 |
+| [首屏场景](components/hero/) | 肖像与道具渲染、着色器、纹理加载和二维画布回退方案 |
+| [子页组件](components/subpages/) | 作品详情页和隐私说明页 |
+| [动效与测试](motion/) | 计算动画进度、逐帧状态和交互响应，并验证这些计算 |
+| [撕纸源纹理](assets/paper/) | 生成转场纹理包所需的原始数据 |
+| [静态资源](public/) | 浏览器可直接访问的图片、图标和纹理包 |
+| [工具脚本](scripts/) | 打包资源、检查公开版内容 |
+
+想了解撕纸效果的实现，可以先看[转场组件](components/homepage/PaperSectionTransition.tsx)如何根据滚动位置计算纸张揭开的进度，再看[渲染器](components/homepage/SectionPaperRenderer.tsx)如何结合预先计算的弯曲、光照和纸纹数据绘制每一帧。
+
+## 检查与构建
 
 ```bash
 npm run check:public
@@ -62,80 +73,14 @@ npm run build
 npm start
 ```
 
-`check:public` checks the demo’s placeholder fields, common contact details, local paths, project configuration and hero texture pack. Review text embedded in images, portraits, third-party permissions and commit history separately.
+前三条命令依次检查公开版内容、代码类型和动效计算。最后两条命令构建并启动生产版本。
 
-### License and credits
+公开版检查会核对占位字段、常见联系方式、本机路径、作品配置及首屏纹理包。图片里的文字、肖像、第三方素材授权和提交历史仍需单独核对。
 
-Copyright © 2026 Ewan Wang. The original code is available under the [MIT License](LICENSE). Keep the copyright and license notices when distributing copies or substantial portions of the code. The MIT grant excludes portraits, stickers, branding, screenshots, other artwork and third-party materials. Use assets you have permission to use when building your own site.
+## 许可与致谢
 
-The paper transitions draw on [Trevor Noah’s website](https://www.trevornoah.com/) and [OFF+BRAND’s case study](https://www.itsoffbrand.com/our-work/trevor-noah). The [transition shaders](motion/baked-paper-shaders.ts) adapt code from the deployed site. The [source textures](assets/paper/) and [generated texture pack](public/textures/section-paper-v1.bin) use assets from that site. Permission to redistribute these third-party materials remains unverified. Confirm the terms with the rights holders before reuse. Software dependencies retain their respective licenses.
+© 2026 Ewan Wang。原创代码采用 [MIT 许可证](LICENSE)。分发代码或其中的重要部分时，请保留版权声明和许可文本。
 
-[Back to top](#portfolio-showcase) · [简体中文](#简体中文)
+肖像、作品贴纸、品牌标识、预览截图和其他视觉素材的权利由各自权利人保留。搭建个人网站时，请换用自己有权使用的素材。
 
----
-
-## 简体中文
-
-### 本地运行
-
-使用 Node.js 24 和 npm。克隆或下载仓库后，在项目根目录运行以下命令。仓库已包含预览所需的纹理包。
-
-```bash
-npm ci
-npm run dev
-```
-
-打开 [localhost:3000](http://localhost:3000/)。点击右上角的语言按钮切换中英文，浏览器会记住选择。也可以直接打开 [作品板](http://localhost:3000/#projects) 或 [减少动态效果模式](http://localhost:3000/?motion=reduce)。
-
-在作品板上，悬停或用 Tab 聚焦贴纸可预览图片，点击可固定预览，按 Esc 关闭。联系面板和作品说明使用示例数据。
-
-### 项目结构
-
-| 目录 | 职责 |
-| --- | --- |
-| [app/](app/) | 页面入口、元数据、旧地址跳转和静态路由生成 |
-| [content/](content/) | 公开的站点信息、示例文案、导航和作品图片配置 |
-| [components/site/](components/site/) | 语言切换、联系弹窗和共享导航 |
-| [components/homepage/](components/homepage/) | 首页编排、作品板、纸张转场和页脚 |
-| [components/hero/](components/hero/) | 首屏场景、着色器、纹理加载和 Canvas 2D 降级渲染 |
-| [components/subpages/](components/subpages/) | 作品详情和隐私页等子页组件 |
-| [motion/](motion/) | 动效计算、帧采样和对应的单元测试 |
-| [assets/paper/](assets/paper/) | 用于生成转场资源的源纹理 |
-| [public/](public/) | 浏览器可直接访问的静态文件 |
-| [scripts/](scripts/) | 资源打包和演示内容检查 |
-
-### 换成自己的内容
-
-在 [site.ts](content/site.ts) 修改展示名、站点描述和首屏贴纸，在 [profile.ts](content/profile.ts)、[experience.ts](content/experience.ts) 与 [contact.ts](content/contact.ts) 编辑示例数据。联系面板展示占位文字，复制按钮只写入剪贴板。
-
-新增作品时，先在 [projects.ts](content/projects.ts) 的 `PROJECTS` 中定义唯一的键和预览图，再用同一个键向 [project-board-layout.ts](content/project-board-layout.ts) 的 `BOARD_LAYOUT` 添加贴纸。预览弹窗和已有的详情地址共用 `projectPreview`，改一处即可同步中英文展示。
-
-#### 资源与动效
-
-[转场组件](components/homepage/PaperSectionTransition.tsx) 根据滚动位置计算撕开进度。[渲染器](components/homepage/SectionPaperRenderer.tsx) 使用预先生成的弯曲、光照和纸纹数据绘制画面。
-
-- 更换 [首屏纹理](motion/hero-assets.ts) 后，运行 `npm run pack:hero`。更换肖像时还要检查 [眼神贴图](public/images/gaze/)、表情图、菜单和页脚贴纸，以及 `app/icon.png` 与 `app/favicon.ico`。
-- 修改 [撕纸源纹理](assets/paper/) 后，运行 `npm run pack:paper`。两处转场共享按需加载的 [二进制纹理包](public/textures/section-paper-v1.bin)。
-- 如需重建二维码占位图，可安装 Python 和 Pillow 并运行 `python scripts/generate-demo-art.py`。
-
-### 验证与生产构建
-
-```bash
-npm run check:public
-npm run typecheck
-npm run test:motion
-npm run build
-npm start
-```
-
-`check:public` 用于核对本演示的占位字段、常见联系方式和本机路径、作品配置及首屏纹理包。检查结果不覆盖图片中的文字、肖像、第三方许可和提交历史。
-
-### 许可与致谢
-
-Copyright © 2026 Ewan Wang.
-
-本项目的原创代码采用 [MIT 许可证](LICENSE)。使用或分发代码时请保留版权声明和许可文本。肖像、作品贴纸、品牌标识、预览截图和其他视觉素材单独保留权利。制作个人站点时请换用自己有权使用的素材。
-
-撕纸转场参考 [Trevor Noah 官网](https://www.trevornoah.com/) 和 [OFF+BRAND 的项目案例](https://www.itsoffbrand.com/our-work/trevor-noah)。[转场着色器](motion/baked-paper-shaders.ts) 改编自参考站的部署代码，[源纹理](assets/paper/) 和 [生成的纹理包](public/textures/section-paper-v1.bin) 使用参考站的素材。这些第三方内容的再分发许可尚未核实，使用前请向权利人确认授权。各软件依赖遵循其各自的许可条款。
-
-[返回顶部](#portfolio-showcase) · [English](#english)
+撕纸效果参考了 [Trevor Noah 官网](https://www.trevornoah.com/)和 [OFF+BRAND 的项目案例](https://www.itsoffbrand.com/our-work/trevor-noah)。[转场着色器](motion/baked-paper-shaders.ts)改编自参考站的部署代码，[源纹理](assets/paper/)和[生成的纹理包](public/textures/section-paper-v1.bin)使用了参考站的素材。第三方素材的再分发许可尚未核实，复用前请向权利人确认授权。各软件依赖遵循各自的许可条款。
