@@ -1,0 +1,36 @@
+.copy {
+  min-width: 0;
+  color: #d8dcd6;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: clamp(19px, 1.45vw, 21px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .005em;
+  overflow-wrap: break-word;
+}
+.copy:lang(zh-CN) {
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.75;
+  letter-spacing: .025em;
+}
+.copy p { margin: 0; text-wrap: pretty; }
+.copy:lang(zh-CN) p:last-child { text-wrap: balance; }
+.copy p + p { margin-top: .85em; }
+.copy .lead {
+  color: var(--paper, #f9fcf4);
+  font-size: 1.08em;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.copy:lang(zh-CN) .lead { line-height: 1.75; letter-spacing: .01em; }
+.accent { color: var(--pink, #ff9bb4); font-weight: inherit; }
+
+@media (max-width: 700px) {
+  .copy { font-size: 18px; line-height: 1.7; }
+  .copy:lang(zh-CN) { font-size: 17px; line-height: 1.8; }
+  .copy .lead { font-size: 1.05em; }
+  .copy p + p { margin-top: .85em; }
+}

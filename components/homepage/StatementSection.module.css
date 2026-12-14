@@ -1,0 +1,73 @@
+.statement {
+  position: relative;
+  display: grid;
+  height: 705px;
+  min-height: 705px;
+  place-items: center;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--navy);
+}
+
+.statementCopy {
+  width: min(1040px, calc(100% - 48px));
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(44px, 5.8vw, 78px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.statementLines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statementCopy:lang(zh-CN) { font-family: var(--copy-font); line-height: 1.2; letter-spacing: -.025em; }
+
+.statementLine {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  padding-block: .05em;
+  margin-block: -.05em;
+}
+
+.statementLineText {
+  display: block;
+  white-space: nowrap;
+  transform: translateY(0);
+}
+
+.statementLine[data-copy-state="pending"] .statementLineText { transform: translateY(115%); }
+.statementLine[data-copy-state="playing"] .statementLineText { animation: statementRise 800ms cubic-bezier(.22, 1, .36, 1) var(--copy-delay, 0ms) both; }
+@keyframes statementRise { from { transform: translateY(115%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .statementLineText { animation: none !important; transform: none !important; }
+}
+
+.pinkText {
+  color: var(--pink);
+}
+
+@media (max-width: 700px) {
+  .statement {
+    height: auto;
+    min-height: 0;
+    padding-block: 74px 80px;
+    place-items: center;
+  }
+
+  .statementCopy {
+    width: calc(100% - 40px);
+    margin-inline: auto;
+    font-size: clamp(22px, 7.2vw, 36px);
+  }
+
+  .statementCopy:lang(zh-CN) { font-size: clamp(24px, 8.7vw, 36px); }
+
+}

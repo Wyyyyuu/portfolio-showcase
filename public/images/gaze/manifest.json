@@ -1,0 +1,117 @@
+{
+  "version": 4,
+  "source": {
+    "src": "/images/ewan-neutral.png",
+    "width": 1230,
+    "height": 1278
+  },
+  "eyeRegion": {
+    "x": 380,
+    "y": 684,
+    "width": 510,
+    "height": 102,
+    "coordinateSpace": "source-image-pixels",
+    "leftCenter": {
+      "x": 490,
+      "y": 734
+    },
+    "rightCenter": {
+      "x": 783,
+      "y": 740
+    },
+    "gazeOrigin": {
+      "x": 636.5,
+      "y": 737
+    },
+    "gazeOriginNormalized": {
+      "x": 0.51748,
+      "y": 0.57668
+    },
+    "noseCenter": {
+      "x": 636.5,
+      "y": 850
+    },
+    "noseCenterNormalized": {
+      "x": 0.51748,
+      "y": 0.6651
+    },
+    "noseRadius": {
+      "x": 60,
+      "y": 105
+    },
+    "noseRadiusNormalized": {
+      "x": 0.04878,
+      "y": 0.08216
+    },
+    "bridgeRadiusNormalized": {
+      "x": 0.06341463414634146,
+      "y": 0.04303599374021909
+    },
+    "lowerDirectionZoneNormalized": {
+      "x": 0.07804878048780488,
+      "y": 0.0297339593114241
+    }
+  },
+  "states": {
+    "neutral": {
+      "file": "/images/gaze/v4/look-neutral-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "left": {
+      "file": "/images/gaze/v4/look-left-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "right": {
+      "file": "/images/gaze/v4/look-right-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "up": {
+      "file": "/images/gaze/v4/look-up-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "down": {
+      "file": "/images/gaze/v4/look-down-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "up-left": {
+      "file": "/images/gaze/v4/look-up-left-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "up-right": {
+      "file": "/images/gaze/v4/look-up-right-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "down-left": {
+      "file": "/images/gaze/v4/look-down-left-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "down-right": {
+      "file": "/images/gaze/v4/look-down-right-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    },
+    "cross": {
+      "file": "/images/gaze/v4/cross-eyed-web-v1.webp",
+      "width": 510,
+      "height": 102,
+      "kind": "eye-patch"
+    }
+  }
+}

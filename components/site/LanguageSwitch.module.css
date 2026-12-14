@@ -1,0 +1,20 @@
+.button {
+  display: grid;
+  width: var(--language-size, 46px);
+  height: var(--language-size, 46px);
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--navy);
+  background: var(--paper);
+  font: 700 14px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.button:hover { background: var(--pink); }
+.button > span:lang(zh-CN) { font-size: 13px; }
+.button:active { transform: scale(.94); }
+.button:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

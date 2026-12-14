@@ -1,0 +1,5 @@
+.label { display: inline-grid; place-items: center; white-space: nowrap; }
+.sizer, .text { grid-area: 1 / 1; }
+/* Keep the existing English footprint in either language. */
+.sizer { visibility: hidden; }
+.text:lang(zh-CN) { font-size: .88em; }

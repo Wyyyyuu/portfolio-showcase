@@ -1,0 +1,72 @@
+.position {
+  --sticker-width: clamp(190px, 18vw, 350px);
+  --sticker-unit: calc(var(--sticker-width) / 400);
+  --caption-offset: calc(var(--sticker-unit) * -16);
+  position: fixed;
+  z-index: 5;
+  /* Keep the entire sloping bottom edge, including its right corner, offscreen. */
+  bottom: calc(var(--sticker-unit) * -100);
+  /* Cover the viewport corner even after the sheet's counterclockwise tilt. */
+  left: calc(var(--sticker-unit) * -42);
+  display: block;
+  width: var(--sticker-width);
+  height: calc(var(--sticker-unit) * 345);
+  color: var(--paper);
+  text-decoration: none;
+  visibility: hidden;
+}
+
+.motion { display: block; height: 100%; transform-origin: left bottom; }
+.angle { position: relative; display: block; height: 100%; transform: rotate(-9deg); transform-origin: 0 calc(var(--sticker-unit) * 110); }
+.metadata { position: absolute; z-index: 1; top: calc(var(--sticker-unit) * -42); right: 0; left: 0; height: calc(var(--sticker-unit) * 154); overflow: hidden; }
+.tag {
+  position: absolute;
+  top: calc(var(--sticker-unit) * 12);
+  /* Optical placement: slightly left of the ticker and closer to its baseline. */
+  left: calc(50% - var(--sticker-unit) * 3.5 + var(--caption-offset));
+  display: grid;
+  place-items: center;
+  width: calc(var(--sticker-unit) * 114);
+  height: calc(var(--sticker-unit) * 56);
+  border-radius: 999px;
+  color: var(--navy);
+  background: var(--pink);
+  font-size: clamp(12px, calc(var(--sticker-unit) * 22), 17px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  transform: translate3d(-50%, calc(var(--tag-shift, 166) * var(--sticker-unit)), 0);
+  filter: blur(var(--tag-blur, 0px));
+  opacity: var(--tag-opacity, 1);
+}
+.marquee {
+  position: absolute;
+  top: calc(var(--sticker-unit) * 90);
+  left: calc(12% + var(--caption-offset));
+  width: 76%;
+  height: max(23px, calc(var(--sticker-unit) * 38));
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+  transform: translate3d(0, calc(var(--text-shift, 64) * var(--sticker-unit)), 0);
+  filter: blur(var(--text-blur, 0px));
+  opacity: var(--text-opacity, 1);
+}
+.track { display: flex; width: max-content; animation: ticker 13s linear infinite; animation-play-state: paused; }
+.message { display: inline-flex; flex: 0 0 auto; align-items: center; gap: calc(var(--sticker-unit) * 15); padding-right: calc(var(--sticker-unit) * 15); font-size: clamp(13px, calc(var(--sticker-unit) * 24), 20px); font-weight: 650; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
+.message i { font-style: normal; color: var(--paper); }
+.message strong { font-weight: inherit; color: var(--pink); }
+.position[data-running="true"] .track { animation-play-state: running; }
+.position:focus-visible .track { animation-play-state: paused; }
+.photo { position: absolute; z-index: 2; top: calc(var(--sticker-unit) * 110); left: 0; display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 7px 10px #080d202c); }
+.position:focus-visible { outline-offset: 8px; border-radius: 18px; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (max-width: 700px) {
+  .position { --sticker-width: clamp(118px, 22svh, 184px); }
+  .angle { transform: rotate(-8deg); }
+  .metadata { left: calc(var(--sticker-unit) * 48); }
+  .marquee { left: 5%; width: 90%; }
+}
+
+.position[data-reduced="true"] .track { animation: none; }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }

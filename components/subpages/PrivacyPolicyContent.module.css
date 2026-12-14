@@ -1,0 +1,114 @@
+.page {
+  width: min(100% - 40px, 860px);
+  margin-inline: auto;
+  padding-top: max(132px, calc(env(safe-area-inset-top) + 108px));
+  padding-bottom: clamp(92px, 12vw, 160px);
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--pink, #ff9bb4);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--paper, #f9fcf4);
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 720;
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+
+.intro {
+  max-width: 680px;
+  margin: 26px 0 0;
+  color: rgba(249, 252, 244, .82);
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.85;
+}
+
+.section {
+  margin-top: 56px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(249, 252, 244, .28);
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  color: var(--paper, #f9fcf4);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+}
+
+.section p,
+.note {
+  max-width: 680px;
+  margin: 0;
+  color: rgba(249, 252, 244, .76);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.inlineLink {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--pink, #ff9bb4);
+  font-size: 15px;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.note {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(249, 252, 244, .15);
+  color: rgba(249, 252, 244, .6);
+  font-size: 14px;
+}
+
+.homeLink {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  padding-inline: 18px;
+  border: 1px solid rgba(249, 252, 244, .42);
+  border-radius: 999px;
+  color: var(--paper, #f9fcf4);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.homeLink:hover { border-color: var(--pink, #ff9bb4); color: var(--navy, #1d2440); background: var(--pink, #ff9bb4); }
+
+.inlineLink:focus-visible,
+.homeLink:focus-visible { outline: 2px solid var(--pink, #ff9bb4); outline-offset: 4px; }
+
+@media (max-width: 700px) {
+  .page {
+    width: min(100% - 40px, 860px);
+    padding-top: max(106px, calc(env(safe-area-inset-top) + 78px));
+    padding-bottom: 96px;
+  }
+
+  .section { margin-top: 42px; padding-top: 20px; }
+  .section p, .intro { font-size: 16px; line-height: 1.75; }
+  .note { margin-top: 38px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeLink { transition: none; }
+}

@@ -1,0 +1,168 @@
+.shell {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  color: var(--paper, #f9fcf4);
+  background: var(--navy, #1d2440);
+  font-family: var(--sans, Arial, "PingFang SC", "Microsoft YaHei", sans-serif);
+}
+
+.header {
+  position: fixed;
+  z-index: 100;
+  top: max(35px, env(safe-area-inset-top));
+  right: clamp(35px, 2.75vw, 43px);
+  left: clamp(35px, 3.35vw, 43px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wordmark {
+  width: max-content;
+  color: var(--pink, #ff9bb4);
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -.07em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:global(html[data-about-stage="foundation"]) .wordmark { color: #f4a078; }
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--navy, #1d2440);
+  background: var(--paper, #f9fcf4);
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.menuButton:hover { color: var(--navy, #1d2440); background: var(--pink, #ff9bb4); }
+
+.menuGlyph {
+  display: flex;
+  width: 20px;
+  height: 9px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menuGlyph i {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 180ms ease;
+}
+
+.menuButton[aria-expanded="true"] .menuGlyph i:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menuButton[aria-expanded="true"] .menuGlyph i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+.contactLink {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--navy, #1d2440);
+  background: var(--paper, #f9fcf4);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.contactLink:hover { background: var(--pink, #ff9bb4); }
+
+.main {
+  min-height: 100svh;
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(.2, .7, .25, 1);
+}
+
+.main[data-route-phase="arriving"] {
+  opacity: .86;
+  transform: translateY(8px);
+}
+
+.main[data-route-phase="leaving"] {
+  opacity: .92;
+  transform: translateY(-4px);
+}
+
+.main:focus-visible {
+  outline: 2px solid var(--pink, #ff9bb4);
+  outline-offset: -2px;
+}
+
+.footerSlot { position: relative; }
+
+.wordmark:focus-visible,
+.menuButton:focus-visible,
+.contactLink:focus-visible {
+  outline: 2px solid var(--pink, #ff9bb4);
+  outline-offset: 4px;
+}
+
+.menuButton:focus-visible { outline-color: var(--paper, #f9fcf4); }
+
+@media (max-width: 760px) {
+  .header {
+    top: max(15px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    left: max(16px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .wordmark { font-size: 22px; }
+  .headerActions { --language-size: 36px; gap: 6px; }
+  .menuButton { width: 36px; height: 36px; }
+  .contactLink { min-height: 36px; padding-inline: 11px; font-size: 12px; }
+}
+
+@media (max-width: 760px) {
+  .shell[data-current-path^="/projects/"] .wordmark { display: none; }
+  .shell[data-current-path^="/projects/"] .headerActions { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .menuGlyph i,
+  .contactLink,
+  .main { transition: none; }
+  .main[data-route-phase="arriving"],
+  .main[data-route-phase="leaving"] { opacity: 1; transform: none; }
+}
+
+.shell[data-reduced-motion="true"] *,
+.shell[data-reduced-motion="true"] *::before,
+.shell[data-reduced-motion="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+.shell[data-reduced-motion="true"] .main[data-route-phase="arriving"],
+.shell[data-reduced-motion="true"] .main[data-route-phase="leaving"] {
+  opacity: 1;
+  transform: none;
+}
